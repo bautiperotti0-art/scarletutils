@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [Android64, Android32]
+        target: [Android64, Android32, Win64]
     steps:
       - uses: actions/checkout@v4
         with:

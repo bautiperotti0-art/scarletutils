@@ -1,3 +1,4 @@
+#ifdef GEODE_IS_ANDROID
 #include "../includes.hpp"
 #include <Geode/modify/CCEGLViewProtocol.hpp>
 #include <imgui.h>
@@ -45,3 +46,4 @@ class $modify(ScarletNativeTouchFix, CCEGLViewProtocol) {
         CCEGLViewProtocol::handleTouchesEnd(num, ids, xs, ys, timestamp);
     }
 };
+#endif

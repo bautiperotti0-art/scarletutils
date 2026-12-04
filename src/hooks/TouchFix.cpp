@@ -19,29 +19,29 @@ static void updateImGuiTouchPos(float x, float y) {
 }
 
 class $modify(ScarletNativeTouchFix, CCEGLViewProtocol) {
-    void handleTouchesBegin(int num, int ids[], float xs[], float ys[]) {
+    void handleTouchesBegin(int num, int ids[], float xs[], float ys[], double timestamp) {
         if (menuVisible && num > 0) {
             updateImGuiTouchPos(xs[0], ys[0]);
             ImGui::GetIO().AddMouseButtonEvent(0, true);
             if (ImGui::GetIO().WantCaptureMouse) return;
         }
-        CCEGLViewProtocol::handleTouchesBegin(num, ids, xs, ys);
+        CCEGLViewProtocol::handleTouchesBegin(num, ids, xs, ys, timestamp);
     }
 
-    void handleTouchesMove(int num, int ids[], float xs[], float ys[]) {
+    void handleTouchesMove(int num, int ids[], float xs[], float ys[], double timestamp) {
         if (menuVisible && num > 0) {
             updateImGuiTouchPos(xs[0], ys[0]);
             if (ImGui::GetIO().WantCaptureMouse) return;
         }
-        CCEGLViewProtocol::handleTouchesMove(num, ids, xs, ys);
+        CCEGLViewProtocol::handleTouchesMove(num, ids, xs, ys, timestamp);
     }
 
-    void handleTouchesEnd(int num, int ids[], float xs[], float ys[]) {
+    void handleTouchesEnd(int num, int ids[], float xs[], float ys[], double timestamp) {
         if (menuVisible && num > 0) {
             updateImGuiTouchPos(xs[0], ys[0]);
             ImGui::GetIO().AddMouseButtonEvent(0, false);
             if (ImGui::GetIO().WantCaptureMouse) return;
         }
-        CCEGLViewProtocol::handleTouchesEnd(num, ids, xs, ys);
+        CCEGLViewProtocol::handleTouchesEnd(num, ids, xs, ys, timestamp);
     }
 };

@@ -234,7 +234,7 @@ $on_mod(Loaded) {
         style.Colors[ImGuiCol_NavWindowingDimBg] = ImVec4(1e-6f, 5.9227466e-7f, 5.9227466e-7f, 0.2f);
         style.Colors[ImGuiCol_ModalWindowDimBg] = ImVec4(1e-6f, 5.751073e-7f, 5.751073e-7f, 0.35f);
 
-                                static ImVec2 menuPos = ImVec2(150.0f, 50.0f);
+                                        static ImVec2 menuPos = ImVec2(150.0f, 50.0f);
         ImGui::SetNextWindowPos(menuPos, ImGuiCond_Always);
 
         ImGui::Begin("Scarlet Utils", nullptr,
@@ -248,25 +248,31 @@ $on_mod(Loaded) {
         ImVec2 mousePos = ImGui::GetIO().MousePos;
 
         static bool draggingBar = false;
+        static ImVec2 lastTouchPos = ImVec2(0, 0);
 
         if (ImGui::IsMouseClicked(0)) {
             if (mousePos.x >= winPos.x && mousePos.x <= winPos.x + winSize.x &&
                 mousePos.y >= winPos.y && mousePos.y <= winPos.y + titleHeight) {
                 draggingBar = true;
+                lastTouchPos = mousePos; // Guarda el punto exacto donde apoyaste el dedo
             }
         }
+
         if (draggingBar) {
             if (ImGui::IsMouseDown(0)) {
-                // Ignora el salto inicial del primer toque y suma solo el movimiento real del dedo
-                if (!ImGui::IsMouseClicked(0)) {
-                    ImVec2 delta = ImGui::GetIO().MouseDelta;
-                    menuPos.x += delta.x;
-                    menuPos.y += delta.y;
+                // Solo mueve la diferencia real desde el cuadro anterior (ignora teletransportes)
+                float dx = mousePos.x - lastTouchPos.x;
+                float dy = mousePos.y - lastTouchPos.y;
+                if (std::abs(dx) < 150.0f && std::abs(dy) < 150.0f) {
+                    menuPos.x += dx;
+                    menuPos.y += dy;
                 }
+                lastTouchPos = mousePos;
             } else {
                 draggingBar = false;
             }
         }
+
 
 
 

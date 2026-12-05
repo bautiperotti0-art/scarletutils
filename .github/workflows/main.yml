@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [Android64, Android32]
+        target: [Android64, Android32, Win64]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,5 +23,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: scarlet-utils-${{ matrix.target }}
-          path: **/*.geode
+          path: "**/*.geode"
           

@@ -1,4 +1,4 @@
-
+ّ
 #include <Geode/Geode.hpp>
 #include "includes.hpp"
 #include <imgui-cocos.hpp>
@@ -235,43 +235,40 @@ $on_mod(Loaded) {
         style.Colors[ImGuiCol_NavWindowingDimBg] = ImVec4(1e-6f, 5.9227466e-7f, 5.9227466e-7f, 0.2f);
         style.Colors[ImGuiCol_ModalWindowDimBg] = ImVec4(1e-6f, 5.751073e-7f, 5.751073e-7f, 0.35f);
 
-                        static ImVec2 menuPos = ImVec2(150.0f, 50.0f);
-        static bool menuPosInitialized = false;
-        if (!menuPosInitialized) {
-            ImGui::SetNextWindowPos(menuPos, ImGuiCond_Once);
-            menuPosInitialized = true;
-        } else {
-            ImGui::SetNextWindowPos(menuPos, ImGuiCond_Always);
-        }
+                                static ImVec2 menuPos = ImVec2(150.0f, 50.0f);
+        ImGui::SetNextWindowPos(menuPos, ImGuiCond_Always);
 
         ImGui::Begin("Scarlet Utils", nullptr,
                     ImGuiWindowFlags_NoCollapse |
                     ImGuiWindowFlags_AlwaysAutoResize |
                     ImGuiWindowFlags_NoMove);
 
-        // Si el usuario está arrastrando la barra negra superior, actualiza menuPos sin estirar la ventana
         ImVec2 winPos = ImGui::GetWindowPos();
         ImVec2 winSize = ImGui::GetWindowSize();
         float titleHeight = ImGui::GetFrameHeight();
         ImVec2 mousePos = ImGui::GetIO().MousePos;
 
         static bool draggingBar = false;
-        static ImVec2 dragStartOffset = ImVec2(0, 0);
 
         if (ImGui::IsMouseClicked(0)) {
             if (mousePos.x >= winPos.x && mousePos.x <= winPos.x + winSize.x &&
                 mousePos.y >= winPos.y && mousePos.y <= winPos.y + titleHeight) {
                 draggingBar = true;
-                dragStartOffset = ImVec2(mousePos.x - winPos.x, mousePos.y - winPos.y);
             }
         }
         if (draggingBar) {
             if (ImGui::IsMouseDown(0)) {
-                menuPos = ImVec2(mousePos.x - dragStartOffset.x, mousePos.y - dragStartOffset.y);
+                // Ignora el salto inicial del primer toque y suma solo el movimiento real del dedo
+                if (!ImGui::IsMouseClicked(0)) {
+                    ImVec2 delta = ImGui::GetIO().MouseDelta;
+                    menuPos.x += delta.x;
+                    menuPos.y += delta.y;
+                }
             } else {
                 draggingBar = false;
             }
         }
+
 
 
 

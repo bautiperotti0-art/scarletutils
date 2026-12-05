@@ -1,4 +1,3 @@
-ّ
 #include <Geode/Geode.hpp>
 #include "includes.hpp"
 #include <imgui-cocos.hpp>
